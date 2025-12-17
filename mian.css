@@ -1,0 +1,22 @@
+@import url("base/reset.css");
+@import url("base/variables.css");
+@import url("base/global.css");
+@import url("base/accessibility.css");
+
+@import url("layout/navbar.css");
+@import url("layout/footer.css");
+
+@import url("components/animations.css");
+@import url("components/loading.css");
+@import url("components/whatsapp.css");
+@import url("components/scroll.css");
+@import url("components/tooltips.css");
+@import url("components/buttons.css");
+
+@import url("section/hero.css");
+@import url("section/what-is.css");
+@import url("section/features.css");
+@import url("section/how-it-works.css");
+@import url("section/access.css");
+@import url("section/team.css");
+@import url("responsive/responsive.css");

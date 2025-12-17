@@ -1,0 +1,69 @@
+/* ===== HOW IT WORKS ===== */
+.steps {
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    position: relative;
+    margin-top: 60px;
+    flex-wrap: wrap;
+    gap: 40px;
+    z-index: 10;
+}
+
+.step {
+    text-align: center;
+    flex: 1;
+    min-width: 250px;
+    position: relative;
+    padding: 30px 20px;
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    backdrop-filter: blur(10px);
+    transition: all 0.2s ease;
+    overflow: hidden;
+}
+
+.step:hover {
+    transform: translateY(-5px);
+    border-color: rgba(0, 243, 255, 0.6);
+    box-shadow: 0 10px 30px rgba(0, 243, 255, 0.3);
+}
+
+.step-icon {
+    font-size: 50px;
+    margin-bottom: 20px;
+    transition: transform 0.2s ease;
+}
+
+.step:hover .step-icon {
+    transform: scale(1.05);
+}
+
+.step-arrow {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    width: 80px;
+    opacity: 1;
+}
+
+.step h4 {
+    font-size: 26px;
+    margin-bottom: 15px;
+    color: #00f3ff;
+    position: relative;
+    z-index: 2;
+    text-shadow: 0 0 20px rgba(0, 243, 255, 0.6);
+}
+
+.step p {
+    color: #b8c6db;
+    padding: 0 20px;
+    line-height: 1.6;
+    position: relative;
+    z-index: 2;
+    font-weight: bold;
+}

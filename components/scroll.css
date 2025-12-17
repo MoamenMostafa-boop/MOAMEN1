@@ -1,0 +1,67 @@
+.scroll-progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 0%;
+    height: 4px;
+    background: var(--electric-blue);
+    z-index: 10001;
+    transition: width 0.05s ease;
+}
+
+.scroll-to-top-arrow {
+    position: fixed;
+    top: 50%;
+    left: 40px;
+    transform: translateY(-50%);
+    width: 50px;
+    height: 80px;
+    background: rgba(14, 165, 233, 0.1);
+    border: 2px solid var(--electric-blue);
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    cursor: pointer;
+    z-index: 999;
+    opacity: 0;
+    visibility: hidden;
+    transition: all 0.3s ease;
+    backdrop-filter: blur(10px);
+    animation: bounce-arrow 2s ease-in-out infinite;
+}
+
+.scroll-to-top-arrow.show {
+    opacity: 1;
+    visibility: visible;
+}
+
+.scroll-to-top-arrow:hover {
+    background: rgba(14, 165, 233, 0.2);
+    border-color: var(--cyan-light);
+    box-shadow: 0 0 20px var(--glow-primary);
+}
+
+@keyframes bounce-arrow {
+    0%, 100% {
+        transform: translateY(-50%);
+    }
+    50% {
+        transform: translateY(-55%);
+    }
+}
+
+.arrow-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    color: var(--cyan-light);
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.arrow-icon {
+    font-size: 24px;
+    color: var(--electric-blue-light);
+}

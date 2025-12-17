@@ -1,0 +1,8 @@
+/* Mobile - Hide Tooltips */
+@media (max-width: 768px) {
+    .nav-links a[data-tooltip]::before,
+    .nav-links a[data-tooltip]::after {
+        display: none;
+    }
+}
+

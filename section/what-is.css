@@ -1,0 +1,206 @@
+/* ===== SECTIONS ===== */
+section {
+    padding: 120px 20px;
+    max-width: 1200px;
+    margin: 0 auto;
+    position: relative;
+}
+
+.section-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 52px;
+    text-align: center;
+    margin-bottom: 70px;
+    background: linear-gradient(135deg, var(--electric-blue-light) 0%, var(--cyan-light) 100%);
+    background-size: 200% 200%;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    font-weight: 900;
+    position: relative;
+    z-index: 10;
+    letter-spacing: 3px;
+    filter: drop-shadow(0 0 20px var(--glow-primary));
+}
+
+.section-description {
+    text-align: center;
+    color: #b8c6db;
+    font-size: 18px;
+    line-height: 1.8;
+    max-width: 900px;
+    margin: -50px auto 50px;
+    position: relative;
+    z-index: 10;
+    font-weight: bold;
+}
+
+/* Scroll Animations */
+.fade-in {
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.fade-in.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.scale-in {
+    opacity: 0;
+    transform: scale(0.95);
+    transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.scale-in.visible {
+    opacity: 1;
+    transform: scale(1);
+}
+
+/* ===== UNIFIED SECTION BACKGROUNDS ===== */
+.what-is,
+.features,
+.how-it-works,
+.access-portal,
+.team {
+    background: radial-gradient(ellipse at 20% 30%, var(--deep-blue-light) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 70%, var(--deep-blue) 0%, transparent 50%),
+                linear-gradient(180deg, var(--deep-blue-dark) 0%, var(--dark-bg) 100%);
+    position: relative;
+    overflow: hidden;
+}
+
+.what-is::before,
+.features::before,
+.how-it-works::before,
+.access-portal::before,
+.team::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: repeating-linear-gradient(0deg, transparent, transparent 50px, rgba(14, 165, 233, 0.03) 50px, rgba(14, 165, 233, 0.03) 51px),
+                      repeating-linear-gradient(90deg, transparent, transparent 50px, rgba(14, 165, 233, 0.03) 50px, rgba(14, 165, 233, 0.03) 51px);
+    animation: grid-flow 20s linear infinite;
+    z-index: 0;
+}
+
+.what-is::after,
+.features::after,
+.how-it-works::after,
+.access-portal::after,
+.team::after {
+    content: '';
+    position: absolute;
+    width: 600px;
+    height: 600px;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: radial-gradient(circle at center, var(--glow-primary) 0%, transparent 70%);
+    animation: ambient-pulse 10s ease-in-out infinite;
+    z-index: 0;
+    filter: blur(40px);
+}
+
+@keyframes ambient-pulse {
+    0%, 100% {
+        transform: translate(-50%, -50%) scale(1);
+        opacity: 0.3;
+    }
+    50% {
+        transform: translate(-50%, -50%) scale(1.2);
+        opacity: 0.5;
+    }
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    position: relative;
+    z-index: 10;
+}
+
+.card {
+    background: var(--card-bg);
+    border: 2px solid var(--border-color);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: center;
+    backdrop-filter: blur(10px);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+    will-change: transform;
+    transform: translateZ(0);
+    transform-style: preserve-3d;
+    perspective: 1000px;
+}
+
+.card::before {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: -2px;
+    right: -2px;
+    bottom: -2px;
+    background: linear-gradient(60deg, var(--electric-blue), var(--cyan-light));
+    border-radius: 20px;
+    opacity: 0;
+    z-index: -1;
+    transition: opacity 0.3s ease;
+}
+
+.card:hover::before {
+    opacity: 0.4;
+}
+
+.card:hover {
+    transform: translateY(-10px) scale(1.05);
+    background: rgba(10, 20, 35, 0.95);
+    box-shadow: 0 20px 60px var(--glow-primary), 0 0 80px var(--glow-secondary);
+}
+
+.card:hover h3,
+.card:hover p {
+    color: #ffffff;
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+}
+
+.card-icon {
+    font-size: 64px;
+    margin-bottom: 20px;
+    position: relative;
+    z-index: 2;
+    filter: drop-shadow(0 0 15px var(--glow-primary));
+    transition: transform 0.2s ease;
+}
+
+.card:hover .card-icon {
+    filter: drop-shadow(0 0 20px var(--cyan-light));
+    transform: scale(1.05);
+}
+
+.card h3 {
+    font-size: 28px;
+    margin-bottom: 15px;
+    color: var(--text-accent);
+    position: relative;
+    z-index: 2;
+}
+
+.card p {
+    color: var(--text-secondary);
+    line-height: 1.8;
+    position: relative;
+    z-index: 2;
+}
+
+#what-is h2 {
+    color: white;
+}

@@ -1,0 +1,34 @@
+:root {
+    /* الألوان الأساسية - Primary Colors */
+    --deep-blue-dark: #0a1628;
+    --deep-blue: #1a2332;
+    --deep-blue-light: #2a3a52;
+
+    /* الألوان المميزة - Accent Colors */
+    --electric-blue: #0ea5e9;
+    --electric-blue-light: #38bdf8;
+    --cyan: #06b6d4;
+    --cyan-light: #22d3ee;
+    --purple-accent: #a855f7;
+    --pink-accent: #ec4899;
+
+    /* الألوان المحايدة - Neutral Colors */
+    --dark-bg: #050d1a;
+    --card-bg: rgba(26, 35, 50, 0.6);
+    --border-color: rgba(14, 165, 233, 0.3);
+
+    /* ألوان النصوص - Text Colors */
+    --text-primary: #ffffff;
+    --text-secondary: #94a3b8;
+    --text-accent: #38bdf8;
+
+    /* تأثيرات التوهج - Glow Effects */
+    --glow-primary: rgba(14, 165, 233, 0.5);
+    --glow-secondary: rgba(34, 211, 238, 0.4);
+    --glow-purple: rgba(168, 85, 247, 0.4);
+    --glow-pink: rgba(236, 72, 153, 0.4);
+
+    /* التدرجات اللونية - Gradient Accents */
+    --gradient-cyber: linear-gradient(135deg, var(--electric-blue), var(--cyan-light), var(--purple-accent));
+    --gradient-neon: linear-gradient(135deg, var(--cyan-light), var(--pink-accent));
+}
